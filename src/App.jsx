@@ -23,7 +23,11 @@ import { TrackEmergency } from './pages/citizen/TrackEmergency';
 import { History } from './pages/citizen/History';
 import { Support } from './pages/citizen/Support';
 import { VolunteerPlaceholder } from './pages/volunteer/MinimalPlaceholder';
-import { CoordinatorPlaceholder } from './pages/coordinator/MinimalPlaceholder';
+import { CoordinatorDashboard } from './pages/coordinator/CoordinatorDashboard';
+import { CoordinatorMap } from './pages/coordinator/CoordinatorMap';
+import { CoordinatorVolunteers } from './pages/coordinator/CoordinatorVolunteers';
+import { CoordinatorResources } from './pages/coordinator/CoordinatorResources';
+import { CoordinatorEscalations } from './pages/coordinator/CoordinatorEscalations';
 import { AdminPlaceholder } from './pages/admin/MinimalPlaceholder';
 
 const HomePage = lazy(() => import('./pages/public/Home'));
@@ -164,7 +168,7 @@ export function AppRoutes() {
         path="/coordinator/dashboard"
         element={
           <ProtectedRoute allowedRoles={[ROLES.COORDINATOR]}>
-            <CoordinatorPlaceholder sectionTitle="Dispatch queue" />
+            <CoordinatorDashboard />
           </ProtectedRoute>
         }
       />
@@ -172,7 +176,7 @@ export function AppRoutes() {
         path="/coordinator/map"
         element={
           <ProtectedRoute allowedRoles={[ROLES.COORDINATOR]}>
-            <CoordinatorPlaceholder sectionTitle="Incident map" />
+            <CoordinatorMap />
           </ProtectedRoute>
         }
       />
@@ -180,7 +184,7 @@ export function AppRoutes() {
         path="/coordinator/volunteers"
         element={
           <ProtectedRoute allowedRoles={[ROLES.COORDINATOR]}>
-            <CoordinatorPlaceholder sectionTitle="Available volunteers" />
+            <CoordinatorVolunteers />
           </ProtectedRoute>
         }
       />
@@ -188,7 +192,7 @@ export function AppRoutes() {
         path="/coordinator/resources"
         element={
           <ProtectedRoute allowedRoles={[ROLES.COORDINATOR]}>
-            <CoordinatorPlaceholder sectionTitle="Relief resources" />
+            <CoordinatorResources />
           </ProtectedRoute>
         }
       />
@@ -196,7 +200,7 @@ export function AppRoutes() {
         path="/coordinator/escalations"
         element={
           <ProtectedRoute allowedRoles={[ROLES.COORDINATOR]}>
-            <CoordinatorPlaceholder sectionTitle="Escalations" />
+            <CoordinatorEscalations />
           </ProtectedRoute>
         }
       />

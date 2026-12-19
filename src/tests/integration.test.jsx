@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { EmergencyMap } from '../components/maps/EmergencyMap';
 import { AuthProvider } from '../context/AuthContext';
@@ -35,6 +35,16 @@ function renderAs(path, user) {
 }
 
 describe('Phase 4 Integration', () => {
+  beforeAll(() => {
+    if (typeof window !== 'undefined' && !window.ResizeObserver) {
+      window.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      };
+    }
+  });
+
   beforeEach(() => {
     clearAllClientSessionData();
     resetMockEmergencies();
@@ -122,8 +132,9 @@ describe('Phase 4 Integration', () => {
     u1();
 
     const { unmount: u2 } = renderAs('/coordinator/dashboard', COORDINATOR);
-    const coordText = await screen.findByText(/Service check OK/i);
-    expect(coordText.textContent).toMatch(/Queue items visible to coordinator: 4/i);
+    await screen.findByRole('heading', { name: /Coordinator Dispatch Console/i });
+    const coordCount = await screen.findByText(/4 of 4 requests/i);
+    expect(coordCount).toBeInTheDocument();
     u2();
 
     const { unmount: u3 } = renderAs('/admin/dashboard', ADMIN);

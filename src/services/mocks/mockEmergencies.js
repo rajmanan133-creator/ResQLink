@@ -283,4 +283,18 @@ export const mockEmergencyStore = {
   listAllForCoordinator() {
     return emergencyStore.map((item) => ({ ...item }));
   },
+
+  updateForCoordinator(emergencyId, patchFn) {
+    let updatedRecord = null;
+    emergencyStore = emergencyStore.map((item) => {
+      if (item.id !== emergencyId) return item;
+      const next = patchFn({
+        ...item,
+        timeline: Array.isArray(item.timeline) ? [...item.timeline] : [],
+      });
+      updatedRecord = next;
+      return next;
+    });
+    return updatedRecord ? { ...updatedRecord } : null;
+  },
 };
